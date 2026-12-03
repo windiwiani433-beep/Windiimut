@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Seberapa Kenal Kamu dengan Windi? ✨💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka, Quicksand, & Dancing Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Fredoka"', 'cursive', 'sans-serif'],
+                        sans: ['"Quicksand"', 'sans-serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        pastelpink: '#FFF0F5',
+                        peachsoft: '#FFE8DF',
+                        rosegold: '#D98A96',
+                        deeppink: '#C44D6B',
+                        creamsoft: '#FFFBF9',
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 3.5s ease-in-out infinite',
+                        'wiggle': 'wiggle 2.2s ease-in-out infinite',
+                        'pop-in': 'popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'pulse-fast': 'pulse 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-9px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-2.5deg)' },
+                            '50%': { transform: 'rotate(2.5deg)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: 0, transform: 'scale(0.92) translateY(16px)' },
+                            '100%': { opacity: 1, transform: 'scale(1) translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFFBF9 0%, #FFF0F5 45%, #FFE8DF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4A2E36;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 18px 42px -12px rgba(196, 77, 107, 0.2);
+        }
+
+        /* Background & Foreground FX Canvases */
+        #bg-particles-canvas, #fx-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #bg-particles-canvas { z-index: 0; }
+        #fx-canvas { z-index: 50; }
+
+        /* Duration Choice Pill */
+        .duration-pill {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .duration-pill:hover {
+            transform: translateY(-2px);
+            border-color: #D98A96;
+        }
+        .duration-pill.active {
+            background: linear-gradient(135deg, #C44D6B 0%, #D98A96 100%);
+            color: #FFFFFF;
+            border-color: #C44D6B;
+            box-shadow: 0 8px 20px -4px rgba(196, 77, 107, 0.38);
+            transform: scale(1.03);
+        }
+
+        /* Custom Input Focus */
+        .quiz-input {
+            transition: all 0.2s ease;
+        }
+        .quiz-input:focus {
+            outline: none;
+            border-color: #C44D6B;
+            box-shadow: 0 0 0 4px rgba(196, 77, 107, 0.14);
+            background-color: #FFFFFF;
+        }
+
+        /* Pacar Choice Button */
+        .yn-btn.selected {
+            background: linear-gradient(135deg, #C44D6B 0%, #D98A96 100%);
+            color: #FFFFFF;
+            border-color: #C44D6B;
+            box-shadow: 0 8px 20px -4px rgba(196, 77, 107, 0.35);
+        }
+
+        /* Transition Curtain */
+        #transition-curtain {
+            background: radial-gradient(circle at center, #FFE4EC 0%, #FFF0F5 60%, #FFE8DF 100%);
+            transition: opacity 0.45s ease;
+        }
+
+        /* =========================================================
+           CUSTOM LOOPING GIF-STYLE SVG KEYFRAME ANIMATIONS
+        ========================================================= */
+        @keyframes gifPoopSquish {
+            0%, 100% { transform: scale(1, 1) rotate(-3deg); }
+            25% { transform: scale(1.06, 0.94) rotate(3deg); }
+            50% { transform: scale(0.96, 1.05) rotate(-2deg); }
+            75% { transform: scale(1.04, 0.96) rotate(2deg); }
+        }
+        @keyframes gifFlyOrbit1 {
+            0% { transform: translate(0px, 0px) rotate(0deg); }
+            25% { transform: translate(16px, -10px) rotate(45deg); }
+            50% { transform: translate(0px, -18px) rotate(90deg); }
+            75% { transform: translate(-16px, -10px) rotate(135deg); }
+            100% { transform: translate(0px, 0px) rotate(180deg); }
+        }
+        @keyframes gifFlyOrbit2 {
+            0% { transform: translate(0px, 0px) rotate(0deg); }
+            25% { transform: translate(-18px, -8px) rotate(-45deg); }
+            50% { transform: translate(-4px, -20px) rotate(-90deg); }
+            75% { transform: translate(14px, -12px) rotate(-135deg); }
+            100% { transform: translate(0px, 0px) rotate(-180deg); }
+        }
+        @keyframes gifStinkWave {
+            0%, 100% { transform: translateY(0) scaleY(1); opacity: 0.45; }
+            50% { transform: translateY(-7px) scaleY(1.15); opacity: 0.9; }
+        }
+        @keyframes gifShakeHead {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            20% { transform: translateX(-6px) rotate(-6deg); }
+            40% { transform: translateX(6px) rotate(6deg); }
+            60% { transform: translateX(-4px) rotate(-4deg); }
+            80% { transform: translateX(4px) rotate(4deg); }
+        }
+        @keyframes gifBounceJoy {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-10px) scale(1.05); }
+            60% { transform: translateY(-4px) scale(0.98); }
+        }
+        @keyframes gifHeartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.14); }
+            45% { transform: scale(0.96); }
+            65% { transform: scale(1.1); }
+        }
+        @keyframes gifSpinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .anim-poop-squish { transform-origin: 50% 85%; animation: gifPoopSquish 1.6s ease-in-out infinite; }
+        .anim-fly-1 { animation: gifFlyOrbit1 2.2s linear infinite; }
+        .anim-fly-2 { animation: gifFlyOrbit2 2.6s linear infinite; }
+        .anim-stink { animation: gifStinkWave 1.8s ease-in-out infinite; }
+        .anim-shake-head { transform-origin: center; animation: gifShakeHead 1.8s ease-in-out infinite; }
+        .anim-bounce-joy { transform-origin: center; animation: gifBounceJoy 1.3s ease-in-out infinite; }
+        .anim-heart-beat { transform-origin: center; animation: gifHeartBeat 1.2s ease-in-out infinite; }
+        .anim-spin-slow { transform-origin: center; animation: gifSpinSlow 8s linear infinite; }
+
+        /* Mini Game Canvas Styling */
+        #game-canvas {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            background: linear-gradient(180deg, #FFF5F8 0%, #FFE4EE 65%, #FFD6E5 100%);
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Background Floating Hearts & Sparkles -->
+    <canvas id="bg-particles-canvas"></canvas>
+
+    <!-- Foreground Celebration / Reaction Effects -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Transition Curtain Overlay -->
+    <div id="transition-curtain" class="fixed inset-0 z-40 hidden flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none">
+        <div class="w-20 h-20 rounded-full bg-white shadow-xl flex items-center justify-center text-deeppink mb-4 animate-bounce">
+            <i data-lucide="heart" class="w-10 h-10 fill-current"></i>
+        </div>
+        <h2 id="curtain-text" class="font-display text-2xl sm:text-3xl font-bold text-deeppink">
+            Pemanasan dulu ya... 🎮💕
+        </h2>
+        <p id="curtain-subtext" class="text-sm text-gray-600 mt-1 font-semibold">
+            Tangkap Hati & Seblak Windi sebelum masuk kuis! ✨
+        </p>
+    </div>
+
+    <!-- Sending Love Letter Loading Overlay -->
+    <div id="sending-overlay" class="fixed inset-0 z-40 hidden flex-col items-center justify-center p-6 bg-rose-950/25 backdrop-blur-md text-center">
+        <div class="glass-card rounded-3xl p-8 max-w-sm w-full space-y-4 animate-pop-in">
+            <div class="relative w-20 h-20 mx-auto">
+                <div class="absolute inset-0 rounded-full bg-pink-200 animate-ping opacity-60"></div>
+                <div class="relative w-20 h-20 rounded-full bg-gradient-to-tr from-deeppink to-rosegold text-white flex items-center justify-center shadow-lg animate-wiggle">
+                    <i data-lucide="mail-heart" class="w-10 h-10"></i>
+                </div>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-gray-800">
+                Mengirim jawabanmu ke Windi Imut... 💌✨
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-500 font-semibold">
+                Lagi dihitung seberapa peka kamu sama Windi~
+            </p>
+            <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
+                <div id="sending-progress" class="h-full bg-gradient-to-r from-deeppink to-rosegold rounded-full transition-all duration-1000 ease-out" style="width: 10%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-gray-900/90 text-white text-xs sm:text-sm font-semibold shadow-xl backdrop-blur-md">
+        <span id="toast-icon">💖</span>
+        <span id="toast-msg">Tersalin!</span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10 min-h-screen flex flex-col justify-center">
+
+        <!-- =========================================================
+             SCREEN 1: INTRO (LAMA KENAL + NAMA YANG NGAKU KENAL)
+        ========================================================= -->
+        <section id="screen-intro" class="glass-card rounded-[2rem] p-6 sm:p-9 text-center space-y-6 animate-pop-in relative overflow-hidden">
+            <div class="absolute -top-16 -left-16 w-44 h-44 bg-pink-200/45 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -right-16 w-44 h-44 bg-orange-200/45 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Cute Floating Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100/90 border border-pink-200 text-deeppink text-xs sm:text-sm font-bold shadow-sm animate-float-slow">
+                <span>👑</span>
+                <span class="font-script text-lg sm:text-xl leading-none">Windi Imut Edition</span>
+                <span>✨</span>
+            </div>
+
+            <!-- Main Title -->
+            <div class="space-y-2">
+                <h1 class="font-display text-3xl sm:text-5xl font-bold text-gray-800 leading-tight">
+                    Apakah kamu mengenal <span class="text-deeppink">Windi?</span> 💖
+                </h1>
+                <p class="font-semibold text-sm sm:text-base text-gray-600 max-w-md mx-auto leading-relaxed">
+                    Katanya kenal dekat, masa sih? Isi data dulu di bawah, main game bentar, lalu buktiin seberapa hafal kamu sama Windi! 🤭🌸
+                </p>
+            </div>
+
+            <!-- Step 1: Sudah berapa lama mengenal Windi? -->
+            <div class="bg-white/80 rounded-3xl p-4 sm:p-5 border border-pink-100 space-y-3 shadow-sm text-left">
+                <label class="flex items-center gap-2 font-display text-base sm:text-lg font-semibold text-gray-800">
+                    <span class="w-6 h-6 rounded-full bg-pink-100 text-deeppink text-xs font-bold flex items-center justify-center">1</span>
+                    <span>Sudah berapa lama kamu kenal Windi? 🕰️💕</span>
+                </label>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <button type="button" onclick="selectDuration('1 Tahun', this)" class="duration-pill py-3 px-3 rounded-2xl bg-white border-2 border-pink-100 font-display font-bold text-sm text-gray-700 text-center shadow-sm">
+                        1 Tahun 🌷
+                    </button>
+                    <button type="button" onclick="selectDuration('2 Tahun', this)" class="duration-pill py-3 px-3 rounded-2xl bg-white border-2 border-pink-100 font-display font-bold text-sm text-gray-700 text-center shadow-sm">
+                        2 Tahun 🌸
+                    </button>
+                    <button type="button" onclick="selectDuration('3 Tahun', this)" class="duration-pill py-3 px-3 rounded-2xl bg-white border-2 border-pink-100 font-display font-bold text-sm text-gray-700 text-center shadow-sm">
+                        3 Tahun 🎀
+                    </button>
+                    <button type="button" onclick="selectDuration('4 Tahun', this)" class="duration-pill py-3 px-3 rounded-2xl bg-white border-2 border-pink-100 font-display font-bold text-sm text-gray-700 text-center shadow-sm">
+                        4 Tahun ✨
+                    </button>
+                    <button type="button" onclick="selectDuration('5 Tahun', this)" class="duration-pill py-3 px-3 rounded-2xl bg-white border-2 border-pink-100 font-display font-bold text-sm text-gray-700 text-center shadow-sm">
+                        5 Tahun 💖
+                    </button>
+                    <button type="button" onclick="selectDuration('> 5 Tahun', this)" class="duration-pill py-3 px-3 rounded-2xl bg-white border-2 border-pink-100 font-display font-bold text-sm text-gray-700 text-center shadow-sm">
+                        &gt; 5 Tahun 👑
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Nama yang ngaku kenal Windi -->
+            <div class="bg-white/80 rounded-3xl p-4 sm:p-5 border border-pink-100 space-y-3 shadow-sm text-left">
+                <label for="player-name-input" class="flex items-center gap-2 font-display text-base sm:text-lg font-semibold text-gray-800">
+                    <span class="w-6 h-6 rounded-full bg-pink-100 text-deeppink text-xs font-bold flex items-center justify-center">2</span>
+                    <span>Siapa nama kamu yang ngaku kenal Windi? 🤭</span>
+                </label>
+                <input type="text" id="player-name-input" oninput="validateIntroForm()" placeholder="Tulis nama kamu di sini..." class="quiz-input w-full px-4 py-3.5 rounded-2xl bg-white border-2 border-pink-100 text-sm sm:text-base font-bold text-gray-800">
+            </div>
+
+            <!-- Start Button -->
+            <div class="pt-1">
+                <button id="btn-start" type="button" disabled onclick="startMiniGameTransition()" class="w-full sm:w-auto px-10 py-4 rounded-full bg-gradient-to-r from-deeppink to-rosegold text-white font-display font-bold text-lg shadow-lg shadow-pink-300/60 transition-all disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none hover:scale-105 active:scale-95 flex items-center justify-center gap-2.5 mx-auto">
+                    <span>Mulai</span>
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </button>
+                <p id="start-hint" class="text-xs text-deeppink/85 font-bold mt-2.5">
+                    *Pilih lama kenal dan isi nama kamu dulu di atas ya 💕
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 2: MINI GAME SERU SEBELUM KUIS
+        ========================================================= -->
+        <section id="screen-game" class="hidden glass-card rounded-[2rem] p-5 sm:p-7 text-center space-y-4 animate-pop-in">
+            <!-- Greeting Header -->
+            <div class="space-y-1">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-100 text-deeppink text-xs font-bold">
+                    <span>🎮</span>
+                    <span>Mini Game Pemanasan</span>
+                </div>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-gray-800">
+                    Halo <span id="game-player-name" class="text-deeppink">Bestie</span>! Sebelum masuk ke pertanyaan, main game dulu yuk! 💖
+                </h2>
+                <p class="text-xs sm:text-sm text-gray-600 font-semibold">
+                    Tangkap <span class="text-deeppink font-bold">Hati (💖)</span> & <span class="text-amber-600 font-bold">Seblak (🍲)</span>, hindari <span class="text-gray-700 font-bold">Bom (💣)</span> & <span class="text-amber-800 font-bold">Zonk (💩)</span>!
+                </p>
+            </div>
+
+            <!-- HUD Score & Timer -->
+            <div class="grid grid-cols-3 gap-2.5 bg-white/85 rounded-2xl p-3 border border-pink-100 shadow-sm">
+                <div class="text-center">
+                    <p class="text-[11px] uppercase tracking-wider text-gray-400 font-bold">Skor Game</p>
+                    <p class="font-display text-xl sm:text-2xl font-bold text-deeppink"><span id="game-score-display">0</span> <span class="text-xs text-gray-400">/ 10</span></p>
+                </div>
+                <div class="text-center border-x border-pink-100">
+                    <p class="text-[11px] uppercase tracking-wider text-gray-400 font-bold">Sisa Waktu</p>
+                    <p class="font-display text-xl sm:text-2xl font-bold text-gray-800"><span id="game-timer-display">15</span>s</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-[11px] uppercase tracking-wider text-gray-400 font-bold">Status</p>
+                    <p id="game-status-display" class="font-display text-xs sm:text-sm font-bold text-rosegold pt-1.5">Mainkan!</p>
+                </div>
+            </div>
+
+            <!-- Interactive Game Canvas Wrapper -->
+            <div id="game-wrapper" class="relative w-full h-[320px] sm:h-[360px] rounded-3xl overflow-hidden border-2 border-pink-200 shadow-inner">
+                <canvas id="game-canvas" class="w-full h-full block"></canvas>
+
+                <!-- Game Start Overlay inside Canvas -->
+                <div id="game-start-overlay" class="absolute inset-0 bg-white/75 backdrop-blur-sm flex flex-col items-center justify-center p-5 space-y-3">
+                    <div class="text-4xl animate-bounce">🧺💖🍲</div>
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-gray-800">
+                        Tangkap Hati & Seblak Windi!
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 font-semibold max-w-xs">
+                        Geser keranjang di layar pakai jari (HP), mouse, atau tombol panah kiri/kanan. Capai <b>10 poin</b> atau tahan <b>15 detik</b>!
+                    </p>
+                    <button type="button" onclick="launchMiniGame()" class="px-7 py-3 rounded-full bg-gradient-to-r from-deeppink to-rosegold text-white font-display font-bold text-base shadow-lg hover:scale-105 active:scale-95 transition-all">
+                        Mulai Tangkap! 🚀
+                    </button>
+                </div>
+
+                <!-- Game Complete Overlay inside Canvas -->
+                <div id="game-over-overlay" class="hidden absolute inset-0 bg-white/85 backdrop-blur-md flex flex-col items-center justify-center p-5 space-y-3 animate-pop-in">
+                    <div id="game-end-emoji" class="text-5xl animate-bounce">🎉💖</div>
+                    <h3 id="game-end-title" class="font-display text-xl sm:text-2xl font-bold text-deeppink">
+                        Pemanasan Selesai!
+                    </h3>
+                    <p id="game-end-desc" class="text-xs sm:text-sm text-gray-700 font-semibold max-w-xs">
+                        Keren! Kamu berhasil ngumpulin poin buat Windi Imut. Sekarang siap-siap masuk ke ujian sesungguhnya!
+                    </p>
+                    <button type="button" onclick="proceedToQuiz()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-deeppink to-rosegold text-white font-display font-bold text-base shadow-xl shadow-pink-300/70 hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                        <span>Lanjut ke Pertanyaan Kuis!</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Friendly Left / Right Touch Buttons -->
+            <div class="flex items-center justify-between gap-3 pt-1">
+                <button type="button" onpointerdown="setKeyMove(-1)" onpointerup="setKeyMove(0)" onpointerleave="setKeyMove(0)" class="flex-1 py-3 rounded-2xl bg-white border-2 border-pink-200 font-display font-bold text-deeppink active:bg-pink-100 select-none flex items-center justify-center gap-1.5 shadow-sm">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    <span>Geser Kiri</span>
+                </button>
+                <button type="button" onpointerdown="setKeyMove(1)" onpointerup="setKeyMove(0)" onpointerleave="setKeyMove(0)" class="flex-1 py-3 rounded-2xl bg-white border-2 border-pink-200 font-display font-bold text-deeppink active:bg-pink-100 select-none flex items-center justify-center gap-1.5 shadow-sm">
+                    <span>Geser Kanan</span>
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 3: PERTANYAAN KUIS (9 PERTANYAAN, TOTAL 100%)
+        ========================================================= -->
+        <section id="screen-quiz" class="hidden space-y-5 animate-pop-in">
+            <!-- Sticky Top Header with Player Name, Duration & Progress -->
+            <div class="sticky top-3 z-30 glass-card rounded-2xl p-4 shadow-md border border-pink-200/80 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                    <div class="flex items-center gap-2 text-deeppink">
+                        <i data-lucide="user-heart" class="w-4 h-4"></i>
+                        <span id="quiz-header-identity">Peserta • Lama Kenal</span>
+                    </div>
+                    <span id="quiz-progress-text" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-deeppink text-xs">
+                        0 / 9 Terisi
+                    </span>
+                </div>
+                <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-rosegold to-deeppink rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Form -->
+            <form id="windi-quiz-form" onsubmit="submitQuiz(event)" class="space-y-4">
+
+                <!-- Q1: Siapa nama panjangnya -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-pink-100 text-deeppink font-display font-bold text-sm flex items-center justify-center">1</span>
+                        <h3 class="font-display font-semibold text-base sm:text-lg text-gray-800">Siapa nama panjangnya? 🌷</h3>
+                    </div>
+                    <input type="text" id="q1" oninput="updateQuizProgress()" placeholder="Ketik nama lengkap Windi di sini..." class="quiz-input w-full px-4 py-3 rounded-2xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                </div>
+
+                <!-- Q2: Umur berapa sekarang -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-pink-100 text-deeppink font-display font-bold text-sm flex items-center justify-center">2</span>
+                        <h3 class="font-display font-semibold text-base sm:text-lg text-gray-800">Umur berapa sekarang? 🎂</h3>
+                    </div>
+                    <input type="text" id="q2" oninput="updateQuizProgress()" placeholder="Contoh: 17 atau 17 tahun..." class="quiz-input w-full px-4 py-3 rounded-2xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                </div>
+
+                <!-- Q3: Sebutkan 3 sport favorit Windi -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-pink-100 text-deeppink font-display font-bold text-sm flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                        <div>
+                            <h3 class="font-display font-semibold text-base sm:text-lg text-gray-800">Sebutkan 3 sport favorit Windi! 🏅</h3>
+                            <p class="text-xs text-gray-500 font-semibold">Isi ketiga olahraga kesukaan Windi ya~</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="q3_1" oninput="updateQuizProgress()" placeholder="Olahraga 1..." class="quiz-input w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                        <input type="text" id="q3_2" oninput="updateQuizProgress()" placeholder="Olahraga 2..." class="quiz-input w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                        <input type="text" id="q3_3" oninput="updateQuizProgress()" placeholder="Olahraga 3..." class="quiz-input w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                    </div>
+                </div>
+
+                <!-- Q4: Member BLACKPINK favorit -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-pink-100 text-deeppink font-display font-bold text-sm flex items-center justify-center">4</span>
+                        <h3 class="font-display font-semibold text-base sm:text-lg text-gray-800">Member BLACKPINK favorit? 🖤💖</h3>
+                    </div>
+                    <input type="text" id="q4" oninput="updateQuizProgress()" placeholder="Siapa bias BLACKPINK-nya Windi?" class="quiz-input w-full px-4 py-3 rounded-2xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                </div>
+
+                <!-- Q5: Makanan favorit Windi -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-pink-100 text-deeppink font-display font-bold text-sm flex items-center justify-center">5</span>
+                        <h3 class="font-display font-semibold text-base sm:text-lg text-gray-800">Makanan favorit Windi? 🍜🔥</h3>
+                    </div>
+                    <input type="text" id="q5" oninput="updateQuizProgress()" placeholder="Makanan paling disukai Windi..." class="quiz-input w-full px-4 py-3 rounded-2xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                </div>
+
+                <!-- Q6: Sebutkan salah satu nama mantan Windi -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-pink-100 text-deeppink font-display font-bold text-sm flex items-center justify-center">6</span>
+                        <h3 class="font-display font-semibold text-base sm:text-lg text-gray-800">Sebutkan salah satu nama mantan Windi! 🤭</h3>
+                    </div>
+                    <input type="text" id="q6" oninput="updateQuizProgress()" placeholder="Hayoo sebutin satu nama aja..." class="quiz-input w-full px-4 py-3 rounded-2xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                </div>
+
+                <!-- Q7: Berapa jumlah mantan Windi -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-pink-100 text-deeppink font-display font-bold text-sm flex items-center justify-center">7</span>
+                        <h3 class="font-display font-semibold text-base sm:text-lg text-gray-800">Berapa jumlah mantan Windi? 🔢</h3>
+                    </div>
+                    <input type="text" id="q7" oninput="updateQuizProgress()" placeholder="Ada berapa total mantan Windi?" class="quiz-input w-full px-4 py-3 rounded-2xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                </div>
+
+                <!-- Q8: Apa hobby Windi -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-pink-100 text-deeppink font-display font-bold text-sm flex items-center justify-center">8</span>
+                        <h3 class="font-display font-semibold text-base sm:text-lg text-gray-800">Apa hobby Windi? 🎮</h3>
+                    </div>
+                    <input type="text" id="q8" oninput="updateQuizProgress()" placeholder="Kegiatan favorit Windi pas waktu luang..." class="quiz-input w-full px-4 py-3 rounded-2xl bg-white/90 border border-pink-200 text-sm font-semibold text-gray-800">
+                </div>
+
+                <!-- Q9: Apakah Windi sekarang punya pacar? -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-pink-100 text-deeppink font-display font-bold text-sm flex items-center justify-center">9</span>
+                        <h3 class="font-display font-semibold text-base sm:text-lg text-gray-800">Apakah Windi sekarang punya pacar? 💘</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <button type="button" onclick="selectPacarOption('Ya', this)" class="yn-btn py-3.5 px-4 rounded-2xl bg-white border-2 border-pink-200 font-display font-bold text-gray-700 hover:border-deeppink transition-all">
+                            Ya 💑
+                        </button>
+                        <button type="button" onclick="selectPacarOption('Tidak', this)" class="yn-btn py-3.5 px-4 rounded-2xl bg-white border-2 border-pink-200 font-display font-bold text-gray-700 hover:border-deeppink transition-all">
+                            Tidak 🕊️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-3">
+                    <button type="submit" class="w-full py-4 rounded-full bg-gradient-to-r from-deeppink to-rosegold text-white font-display font-bold text-lg shadow-xl shadow-pink-300/70 hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2.5">
+                        <span>Kirim ke Windi Imut 💌</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 4: HASIL PERSENTASE, GIF REAKSI & WAJIB SCREENSHOT
+        ========================================================= -->
+        <section id="screen-result" class="hidden glass-card rounded-[2rem] p-5 sm:p-8 text-center space-y-5 animate-pop-in relative overflow-hidden">
+            <!-- Top Official Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-deeppink text-xs sm:text-sm font-bold shadow-sm">
+                <span>📜</span>
+                <span>Kartu Hasil Resmi • Terkirim ke Windi Imut ✅</span>
+            </div>
+
+            <!-- Official Identity Summary Grid -->
+            <div class="grid grid-cols-3 gap-2 bg-white/85 rounded-2xl p-3 border border-pink-100 shadow-sm text-center">
+                <div class="px-1">
+                    <p class="text-[10px] sm:text-xs uppercase tracking-wider text-gray-400 font-bold">Nama Kamu</p>
+                    <p id="res-player-name" class="font-display font-bold text-xs sm:text-sm text-gray-800 truncate">-</p>
+                </div>
+                <div class="px-1 border-x border-pink-100">
+                    <p class="text-[10px] sm:text-xs uppercase tracking-wider text-gray-400 font-bold">Lama Kenal</p>
+                    <p id="res-duration" class="font-display font-bold text-xs sm:text-sm text-deeppink truncate">-</p>
+                </div>
+                <div class="px-1">
+                    <p class="text-[10px] sm:text-xs uppercase tracking-wider text-gray-400 font-bold">Skor Game</p>
+                    <p id="res-game-score" class="font-display font-bold text-xs sm:text-sm text-amber-600">0 Poin</p>
+                </div>
+            </div>
+
+            <!-- Animated Looping GIF-Style SVG Container -->
+            <div id="result-gif-container" class="w-40 h-40 sm:w-44 sm:h-44 mx-auto rounded-3xl bg-white/90 border-2 border-pink-200 shadow-md flex items-center justify-center p-2 overflow-hidden relative">
+                <!-- Dynamic animated SVG GIF inserted by JS -->
+            </div>
+
+            <!-- Percentage Score Counter -->
+            <div class="space-y-0.5">
+                <p class="text-xs uppercase tracking-widest font-bold text-rosegold">
+                    Tingkat Mengenal Windi
+                </p>
+                <div class="font-display text-6xl sm:text-7xl font-bold text-deeppink tracking-tight leading-none">
+                    <span id="result-score-number">0</span>%
+                </div>
+            </div>
+
+            <!-- Reaction Quote Card -->
+            <div id="result-quote-box" class="bg-white/90 rounded-3xl p-4 sm:p-5 border-2 border-pink-200 shadow-sm space-y-1.5 max-w-lg mx-auto">
+                <h3 id="result-tier-title" class="font-display text-lg sm:text-xl font-bold text-gray-800">
+                    Hasil Penilaian Windi
+                </h3>
+                <p id="result-tier-message" class="font-semibold text-sm sm:text-base text-gray-700 leading-relaxed">
+                    ...
+                </p>
+            </div>
+
+            <!-- MANDATORY SCREENSHOT CALLOUT BOX -->
+            <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-amber-50 via-pink-50 to-rose-50 border-2 border-dashed border-deeppink shadow-sm space-y-1.5 animate-pulse-fast">
+                <p class="font-display text-sm sm:text-base font-bold text-deeppink leading-snug">
+                    📸 Wajib Screenshot (SS) hasil ini sekarang dan kirim ke Windi Imut ya! Jangan curang ulang-ulang! 😜
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-1 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button" onclick="copyResultText()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-deeppink to-rosegold text-white font-display font-bold text-sm shadow-md hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>Salin Teks Hasil</span>
+                </button>
+                <button type="button" onclick="restartAll()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-white text-deeppink border-2 border-pink-200 font-display font-bold text-sm hover:bg-pink-50 active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Main Ulang</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // =========================================================
+        // GLOBAL APPLICATION STATE
+        // =========================================================
+        let selectedDuration = "";
+        let playerName = "";
+        let miniGameScore = 0;
+        let selectedPacar = "";
+        let finalQuizScore = 0;
+
+        let currentFxMode = "none";
+        let fxParticles = [];
+
+        // Mini Game State
+        let gameActive = false;
+        let gameAnimId = null;
+        let gameTimerInterval = null;
+        let gameTimeLeft = 15;
+        let basketX = 0.5; // normalized 0..1
+        let keyMoveDir = 0;
+        let fallingItems = [];
+        let floatingPopups = [];
+
+        // =========================================================
+        // SCREEN 1: INTRO LOGIC
+        // =========================================================
+        function selectDuration(duration, btnEl) {
+            selectedDuration = duration;
+            document.querySelectorAll('.duration-pill').forEach(btn => btn.classList.remove('active'));
+            btnEl.classList.add('active');
+            validateIntroForm();
+        }
+
+        function validateIntroForm() {
+            const nameVal = document.getElementById('player-name-input').value.trim();
+            playerName = nameVal;
+            const startBtn = document.getElementById('btn-start');
+            const hintEl = document.getElementById('start-hint');
+
+            if (selectedDuration && playerName.length > 0) {
+                startBtn.disabled = false;
+                hintEl.textContent = `Halo ${playerName} (${selectedDuration}) — Klik Mulai sekarang! ✨`;
+            } else if (!selectedDuration) {
+                startBtn.disabled = true;
+                hintEl.textContent = `*Pilih dulu sudah berapa lama kamu kenal Windi ya 💕`;
+            } else {
+                startBtn.disabled = true;
+                hintEl.textContent = `*Isi dulu nama kamu yang ngaku kenal Windi ya 🤭`;
+            }
+        }
+
+        function startMiniGameTransition() {
+            if (!selectedDuration || !playerName) return;
+
+            triggerBurstConfetti(['💖', '✨', '🌸', '💕', '🎀'], 50);
+
+            const curtain = document.getElementById('transition-curtain');
+            document.getElementById('curtain-text').textContent = `Hai ${playerName}! 🎮💕`;
+            document.getElementById('curtain-subtext').textContent = `Siap-siap main game pemanasan dulu ya~`;
+
+            curtain.classList.remove('hidden');
+            curtain.classList.add('flex');
+
+            requestAnimationFrame(() => {
+                curtain.classList.remove('opacity-0');
+                curtain.classList.add('opacity-100');
+            });
+
+            setTimeout(() => {
+                document.getElementById('screen-intro').classList.add('hidden');
+                document.getElementById('screen-game').classList.remove('hidden');
+                document.getElementById('game-player-name').textContent = playerName;
+                resizeGameCanvas();
+                drawInitialGamePreview();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                curtain.classList.remove('opacity-100');
+                curtain.classList.add('opacity-0');
+
+                setTimeout(() => {
+                    curtain.classList.add('hidden');
+                    curtain.classList.remove('flex');
+                }, 450);
+            }, 850);
+        }
+
+        // =========================================================
+        // SCREEN 2: MINI GAME "TANGKAP HATI & SEBLAK WINDI!"
+        // =========================================================
+        const gameCanvas = document.getElementById('game-canvas');
+        const gameCtx = gameCanvas.getContext('2d');
+
+        function resizeGameCanvas() {
+            const wrapper = document.getElementById('game-wrapper');
+            if (!wrapper) return;
+            gameCanvas.width = wrapper.clientWidth;
+            gameCanvas.height = wrapper.clientHeight;
+        }
+
+        function drawInitialGamePreview() {
+            resizeGameCanvas();
+            const w = gameCanvas.width;
+            const h = gameCanvas.height;
+            gameCtx.clearRect(0, 0, w, h);
+            drawBasket(w * 0.5, h - 42);
+        }
+
+        function drawBasket(cx, cy) {
+            gameCtx.save();
+            // Cute pink basket base
+            gameCtx.fillStyle = '#C44D6B';
+            gameCtx.beginPath();
+            gameCtx.roundRect(cx - 38, cy - 12, 76, 26, [6, 6, 16, 16]);
+            gameCtx.fill();
+
+            // Basket rim
+            gameCtx.fillStyle = '#FFE4EE';
+            gameCtx.strokeStyle = '#C44D6B';
+            gameCtx.lineWidth = 2.5;
+            gameCtx.beginPath();
+            gameCtx.roundRect(cx - 42, cy - 17, 84, 9, 6);
+            gameCtx.fill();
+            gameCtx.stroke();
+
+            // Cute text on basket
+            gameCtx.fillStyle = '#FFFFFF';
+            gameCtx.font = 'bold 11px Fredoka, sans-serif';
+            gameCtx.textAlign = 'center';
+            gameCtx.fillText('WINDI 💖', cx, cy + 6);
+            gameCtx.restore();
+        }
+
+        function setKeyMove(dir) {
+            keyMoveDir = dir;
+        }
+
+        function setupGameControls() {
+            // Pointer / Touch / Mouse drag
+            const updatePointerX = (clientX) => {
+                if (!gameActive) return;
+                const rect = gameCanvas.getBoundingClientRect();
+                const relX = (clientX - rect.left) / rect.width;
+                basketX = Math.max(0.1, Math.min(0.9, relX));
+            };
+
+            gameCanvas.addEventListener('pointermove', (e) => {
+                updatePointerX(e.clientX);
+            });
+            gameCanvas.addEventListener('pointerdown', (e) => {
+                updatePointerX(e.clientX);
+            });
+
+            // Keyboard Arrows
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keyMoveDir = -1;
+                if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keyMoveDir = 1;
+            });
+            window.addEventListener('keyup', (e) => {
+                if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(e.key)) {
+                    keyMoveDir = 0;
+                }
+            });
+        }
+
+        function launchMiniGame() {
+            resizeGameCanvas();
+            miniGameScore = 0;
+            gameTimeLeft = 15;
+            fallingItems = [];
+            floatingPopups = [];
+            basketX = 0.5;
+            gameActive = true;
+
+            document.getElementById('game-start-overlay').classList.add('hidden');
+            document.getElementById('game-over-overlay').classList.add('hidden');
+            document.getElementById('game-score-display').textContent = '0';
+            document.getElementById('game-timer-display').textContent = '15';
+            document.getElementById('game-status-display').textContent = 'Tangkap!';
+
+            let spawnCounter = 0;
+
+            clearInterval(gameTimerInterval);
+            gameTimerInterval = setInterval(() => {
+                if (!gameActive) return;
+                gameTimeLeft--;
+                document.getElementById('game-timer-display').textContent = gameTimeLeft;
+                if (gameTimeLeft <= 0) {
+                    finishMiniGame('Waktu Habis! ⏰');
+                }
+            }, 1000);
+
+            function gameLoop() {
+                if (!gameActive) return;
+
+                const w = gameCanvas.width;
+                const h = gameCanvas.height;
+                gameCtx.clearRect(0, 0, w, h);
+
+                // Keyboard/Button smooth movement
+                if (keyMoveDir !== 0) {
+                    basketX += keyMoveDir * 0.018;
+                    basketX = Math.max(0.1, Math.min(0.9, basketX));
+                }
+
+                // Spawn falling items periodically
+                spawnCounter++;
+                if (spawnCounter % 24 === 0) {
+                    const rand = Math.random();
+                    let type = 'heart';
+                    let emoji = '💖';
+                    let points = 1;
+
+                    if (rand < 0.42) {
+                        type = 'heart'; emoji = '💖'; points = 1;
+                    } else if (rand < 0.72) {
+                        type = 'seblak'; emoji = '🍲'; points = 2;
+                    } else if (rand < 0.87) {
+                        type = 'bomb'; emoji = '💣'; points = -2;
+                    } else {
+                        type = 'poop'; emoji = '💩'; points = -1;
+                    }
+
+                    fallingItems.push({
+                        x: Math.random() * (w - 60) + 30,
+                        y: -25,
+                        vy: Math.random() * 2.2 + 2.8,
+                        emoji,
+                        points,
+                        wobble: Math.random() * Math.PI * 2
+                    });
+                }
+
+                const bx = basketX * w;
+                const by = h - 42;
+
+                // Update & draw falling items
+                for (let i = fallingItems.length - 1; i >= 0; i--) {
+                    const item = fallingItems[i];
+                    item.y += item.vy;
+                    item.wobble += 0.08;
+                    const drawX = item.x + Math.sin(item.wobble) * 6;
+
+                    gameCtx.font = '28px sans-serif';
+                    gameCtx.textAlign = 'center';
+                    gameCtx.textBaseline = 'middle';
+                    gameCtx.fillText(item.emoji, drawX, item.y);
+
+                    // Collision check with basket
+                    if (Math.abs(drawX - bx) < 46 && Math.abs(item.y - by) < 26) {
+                        miniGameScore = Math.max(0, miniGameScore + item.points);
+                        document.getElementById('game-score-display').textContent = miniGameScore;
+
+                        floatingPopups.push({
+                            x: drawX,
+                            y: by - 25,
+                            text: item.points > 0 ? `+${item.points} 💖` : `${item.points} 😵`,
+                            color: item.points > 0 ? '#C44D6B' : '#4B5563',
+                            life: 1
+                        });
+
+                        fallingItems.splice(i, 1);
+
+                        if (miniGameScore >= 10) {
+                            finishMiniGame('Target 10 Poin Tercapai! 🎉');
+                            return;
+                        }
+                        continue;
+                    }
+
+                    if (item.y > h + 30) {
+                        fallingItems.splice(i, 1);
+                    }
+                }
+
+                // Draw basket
+                drawBasket(bx, by);
+
+                // Draw floating +1 / -2 popups
+                for (let i = floatingPopups.length - 1; i >= 0; i--) {
+                    const fp = floatingPopups[i];
+                    fp.y -= 1.3;
+                    fp.life -= 0.03;
+                    if (fp.life <= 0) {
+                        floatingPopups.splice(i, 1);
+                        continue;
+                    }
+                    gameCtx.save();
+                    gameCtx.globalAlpha = fp.life;
+                    gameCtx.fillStyle = fp.color;
+                    gameCtx.font = 'bold 15px Fredoka, sans-serif';
+                    gameCtx.textAlign = 'center';
+                    gameCtx.fillText(fp.text, fp.x, fp.y);
+                    gameCtx.restore();
+                }
+
+                gameAnimId = requestAnimationFrame(gameLoop);
+            }
+
+            gameAnimId = requestAnimationFrame(gameLoop);
+        }
+
+        function finishMiniGame(reasonText) {
+            gameActive = false;
+            clearInterval(gameTimerInterval);
+            cancelAnimationFrame(gameAnimId);
+
+            document.getElementById('game-status-display').textContent = 'Selesai!';
+            document.getElementById('game-end-title').textContent = reasonText;
+            document.getElementById('game-end-desc').textContent =
+                `Mantap ${playerName}! Kamu dapet ${miniGameScore} poin di mini game pemanasan. Sekarang lanjut buktiin seberapa kenal kamu sama Windi!`;
+
+            const overlay = document.getElementById('game-over-overlay');
+            overlay.classList.remove('hidden');
+            triggerBurstConfetti(['💖', '🍲', '✨', '🎉'], 35);
+        }
+
+        function proceedToQuiz() {
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('quiz-header-identity').textContent = `${playerName} • Kenal ${selectedDuration}`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================
+        // SCREEN 3: QUIZ LOGIC (9 PERTANYAAN, TOTAL 100%)
+        // =========================================================
+        function selectPacarOption(choice, btnEl) {
+            selectedPacar = choice;
+            document.querySelectorAll('.yn-btn').forEach(btn => btn.classList.remove('selected'));
+            btnEl.classList.add('selected');
+            updateQuizProgress();
+        }
+
+        function updateQuizProgress() {
+            let filled = 0;
+            if (document.getElementById('q1').value.trim()) filled++;
+            if (document.getElementById('q2').value.trim()) filled++;
+            if (
+                document.getElementById('q3_1').value.trim() ||
+                document.getElementById('q3_2').value.trim() ||
+                document.getElementById('q3_3').value.trim()
+            ) filled++;
+            if (document.getElementById('q4').value.trim()) filled++;
+            if (document.getElementById('q5').value.trim()) filled++;
+            if (document.getElementById('q6').value.trim()) filled++;
+            if (document.getElementById('q7').value.trim()) filled++;
+            if (document.getElementById('q8').value.trim()) filled++;
+            if (selectedPacar) filled++;
+
+            const pct = Math.round((filled / 9) * 100);
+            document.getElementById('quiz-progress-text').textContent = `${filled} / 9 Terisi`;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+        }
+
+        function calculateQuizScore() {
+            let score = 0;
+
+            // 1. Siapa nama panjangnya? ("windi wiani" -> 11 poin)
+            const a1 = document.getElementById('q1').value.trim().toLowerCase().replace(/\s+/g, ' ');
+            if (a1 === 'windi wiani') score += 11;
+
+            // 2. Umur berapa sekarang? ("17" atau "17 tahun" -> 11 poin)
+            const a2 = document.getElementById('q2').value.trim().toLowerCase();
+            if (a2 === '17' || a2 === '17 tahun' || a2 === '17th' || a2 === '17 th') score += 11;
+
+            // 3. Sebutkan 3 sport favorit Windi! (3 benar = 12 poin, 1 atau 2 benar = 6 poin)
+            const sportCombined = [
+                document.getElementById('q3_1').value.trim().toLowerCase(),
+                document.getElementById('q3_2').value.trim().toLowerCase(),
+                document.getElementById('q3_3').value.trim().toLowerCase()
+            ].join(' | ');
+
+            const matchedSports = new Set();
+            if (sportCombined.includes('sepakbola') || sportCombined.includes('sepak bola')) {
+                matchedSports.add('sepakbola');
+            }
+            if (sportCombined.includes('bulutangkis') || sportCombined.includes('bulu tangkis') || sportCombined.includes('badminton')) {
+                matchedSports.add('bulutangkis');
+            }
+            if (sportCombined.includes('motogp') || sportCombined.includes('moto gp')) {
+                matchedSports.add('motogp');
+            }
+
+            if (matchedSports.size === 3) {
+                score += 12;
+            } else if (matchedSports.size === 1 || matchedSports.size === 2) {
+                score += 6;
+            }
+
+            // 4. Member BLACKPINK favorit? ("rose" / "rosé" -> 11 poin)
+            const a4 = document.getElementById('q4').value.trim().toLowerCase();
+            if (a4 === 'rose' || a4 === 'rosé') score += 11;
+
+            // 5. Makanan favorit Windi? ("seblak" -> 11 poin)
+            const a5 = document.getElementById('q5').value.trim().toLowerCase();
+            if (a5.includes('seblak')) score += 11;
+
+            // 6. Salah satu nama mantan Windi? (azhar, dahri, bagas, andre -> 11 poin)
+            const a6 = document.getElementById('q6').value.trim().toLowerCase();
+            const exList = ['azhar', 'dahri', 'bagas', 'andre'];
+            if (exList.some(ex => a6 === ex || a6.includes(ex))) score += 11;
+
+            // 7. Berapa jumlah mantan Windi? ("5" atau "lima" -> 11 poin)
+            const a7 = document.getElementById('q7').value.trim().toLowerCase();
+            if (a7 === '5' || a7 === 'lima') score += 11;
+
+            // 8. Apa hobby Windi? ("main game" / "game" / "bermain game" -> 11 poin)
+            const a8 = document.getElementById('q8').value.trim().toLowerCase();
+            if (a8.includes('main game') || a8.includes('bermain game') || a8.includes('game')) score += 11;
+
+            // 9. Apakah Windi sekarang punya pacar? ("Tidak" -> 11 poin)
+            if (selectedPacar === 'Tidak') score += 11;
+
+            return Math.min(100, score);
+        }
+
+        function submitQuiz(e) {
+            e.preventDefault();
+            finalQuizScore = calculateQuizScore();
+
+            const overlay = document.getElementById('sending-overlay');
+            const bar = document.getElementById('sending-progress');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            bar.style.width = '15%';
+
+            setTimeout(() => { bar.style.width = '100%'; }, 100);
+
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+                showResultScreen(finalQuizScore);
+            }, 1650);
+        }
+
+        // =========================================================
+        // SCREEN 4: RESULT & ANIMATED GIF-STYLE ILLUSTRATIONS
+        // =========================================================
+        function getAnimatedGifSvg(tier) {
+            if (tier === 'poop') {
+                // < 35%: Animated Smiling Smug Poop Pile with Orbiting Flies & Stink Waves
+                return `
+                <svg viewBox="0 0 160 160" class="w-full h-full">
+                    <!-- Stink waves -->
+                    <path d="M55 34 Q50 26 55 18" stroke="#A3B18A" stroke-width="3" fill="none" stroke-linecap="round" class="anim-stink"/>
+                    <path d="M80 28 Q85 20 80 12" stroke="#A3B18A" stroke-width="3" fill="none" stroke-linecap="round" class="anim-stink" style="animation-delay:0.4s"/>
+                    <path d="M105 34 Q100 26 105 18" stroke="#A3B18A" stroke-width="3" fill="none" stroke-linecap="round" class="anim-stink" style="animation-delay:0.8s"/>
+                    
+                    <!-- Poop Pile Group -->
+                    <g class="anim-poop-squish">
+                        <!-- Bottom tier -->
+                        <rect x="28" y="106" width="104" height="32" rx="16" fill="#7F4F24"/>
+                        <!-- Middle tier -->
+                        <rect x="42" y="80" width="76" height="30" rx="15" fill="#936639"/>
+                        <!-- Top swirl -->
+                        <path d="M56 82 C56 60, 82 56, 80 40 C92 52, 104 64, 104 82 Z" fill="#A68A64"/>
+                        <!-- Smug eyes & grin -->
+                        <circle cx="67" cy="96" r="5" fill="#FFFFFF"/>
+                        <circle cx="93" cy="96" r="5" fill="#FFFFFF"/>
+                        <circle cx="68" cy="96" r="2.5" fill="#2B1B17"/>
+                        <circle cx="94" cy="96" r="2.5" fill="#2B1B17"/>
+                        <!-- Eyebrows -->
+                        <path d="M60 89 L73 92" stroke="#3D2314" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M100 89 L87 92" stroke="#3D2314" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Smug mouth -->
+                        <path d="M68 114 Q80 124 92 114" stroke="#3D2314" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Buzzing Flies -->
+                    <g class="anim-fly-1">
+                        <circle cx="34" cy="56" r="4" fill="#1F2937"/>
+                        <ellipse cx="30" cy="53" rx="4" ry="2" fill="#E5E7EB"/>
+                        <ellipse cx="38" cy="53" rx="4" ry="2" fill="#E5E7EB"/>
+                    </g>
+                    <g class="anim-fly-2">
+                        <circle cx="126" cy="64" r="4" fill="#1F2937"/>
+                        <ellipse cx="122" cy="61" rx="4" ry="2" fill="#E5E7EB"/>
+                        <ellipse cx="130" cy="61" rx="4" ry="2" fill="#E5E7EB"/>
+                    </g>
+                </svg>`;
+            }
+
+            if (tier === 'clown') {
+                // 35% - 49%: Smug Side-Eye / Clown Reaction
+                return `
+                <svg viewBox="0 0 160 160" class="w-full h-full">
+                    <g class="anim-shake-head">
+                        <!-- Rainbow Afro Puffs -->
+                        <circle cx="38" cy="62" r="20" fill="#FF6B6B"/>
+                        <circle cx="122" cy="62" r="20" fill="#4ECDC4"/>
+                        <circle cx="48" cy="42" r="18" fill="#FFD166"/>
+                        <circle cx="112" cy="42" r="18" fill="#A78BFA"/>
+                        <!-- Face -->
+                        <circle cx="80" cy="84" r="46" fill="#FFF3E0" stroke="#F59E0B" stroke-width="3"/>
+                        <!-- Side-eye expression -->
+                        <ellipse cx="64" cy="76" rx="8" ry="6" fill="#FFFFFF"/>
+                        <ellipse cx="96" cy="76" rx="8" ry="6" fill="#FFFFFF"/>
+                        <circle cx="67" cy="76" r="3.5" fill="#1F2937"/>
+                        <circle cx="99" cy="76" r="3.5" fill="#1F2937"/>
+                        <!-- Flat eyelids -->
+                        <line x1="55" y1="71" x2="73" y2="71" stroke="#4A2E36" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="87" y1="71" x2="105" y2="71" stroke="#4A2E36" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Red Clown Nose -->
+                        <circle cx="80" cy="88" r="9" fill="#EF4444"/>
+                        <circle cx="77" cy="85" r="2.5" fill="#FCA5A5"/>
+                        <!-- Wavy smirk -->
+                        <path d="M64 108 Q80 102 96 109" stroke="#C44D6B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                    </g>
+                </svg>`;
+            }
+
+            if (tier === 'thinking') {
+                // 50% - 69%: Thinking Hard + Hesitant Thumb
+                return `
+                <svg viewBox="0 0 160 160" class="w-full h-full">
+                    <g class="anim-bounce-joy">
+                        <circle cx="80" cy="80" r="48" fill="#FDE68A" stroke="#F59E0B" stroke-width="3"/>
+                        <!-- Raised eyebrow & thinking eyes -->
+                        <path d="M54 62 Q64 55 72 62" stroke="#78350F" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M88 66 L104 66" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="64" cy="74" r="4.5" fill="#451A03"/>
+                        <circle cx="96" cy="74" r="4.5" fill="#451A03"/>
+                        <!-- Hmm mouth -->
+                        <path d="M68 96 Q82 92 94 98" stroke="#78350F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <!-- Thinking Hand on Chin -->
+                        <path d="M58 118 Q72 104 88 112 Q94 124 76 130 Q58 130 58 118 Z" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"/>
+                    </g>
+                    <text x="122" y="42" font-size="24" class="anim-stink">❓</text>
+                    <text x="24" y="48" font-size="22" class="anim-stink" style="animation-delay:0.5s">🤔</text>
+                </svg>`;
+            }
+
+            if (tier === 'star') {
+                // 70% - 89%: Star-Struck Eyes & Clapping Cheer
+                return `
+                <svg viewBox="0 0 160 160" class="w-full h-full">
+                    <g class="anim-bounce-joy">
+                        <circle cx="80" cy="82" r="48" fill="#FFE4EE" stroke="#C44D6B" stroke-width="3"/>
+                        <!-- Star Eyes -->
+                        <text x="52" y="82" font-size="24">🤩</text>
+                        <circle cx="80" cy="82" r="48" fill="#FDE68A" stroke="#F59E0B" stroke-width="3"/>
+                        <polygon points="62,64 65,72 73,72 67,77 69,85 62,80 55,85 57,77 51,72 59,72" fill="#EC4899"/>
+                        <polygon points="98,64 101,72 109,72 103,77 105,85 98,80 91,85 93,77 87,72 95,72" fill="#EC4899"/>
+                        <!-- Big Happy Smile -->
+                        <path d="M60 94 Q80 116 100 94 Z" fill="#C44D6B"/>
+                        <!-- Rosy Cheeks -->
+                        <ellipse cx="52" cy="90" rx="7" ry="4" fill="#FB7185" opacity="0.6"/>
+                        <ellipse cx="108" cy="90" rx="7" ry="4" fill="#FB7185" opacity="0.6"/>
+                    </g>
+                    <text x="20" y="42" font-size="22" class="anim-heart-beat">✨</text>
+                    <text x="122" y="42" font-size="22" class="anim-heart-beat">👏</text>
+                </svg>`;
+            }
+
+            if (tier === 'blush') {
+                // 90% - 99%: Blushing Face with Floating Hearts
+                return `
+                <svg viewBox="0 0 160 160" class="w-full h-full">
+                    <g class="anim-heart-beat">
+                        <circle cx="80" cy="84" r="48" fill="#FFE4EC" stroke="#C44D6B" stroke-width="3"/>
+                        <!-- Happy Closed Arc Eyes -->
+                        <path d="M55 76 Q63 67 71 76" stroke="#881337" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <path d="M89 76 Q97 67 105 76" stroke="#881337" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <!-- Deep Blush -->
+                        <ellipse cx="53" cy="88" rx="9" ry="5" fill="#F43F5E" opacity="0.55"/>
+                        <ellipse cx="107" cy="88" rx="9" ry="5" fill="#F43F5E" opacity="0.55"/>
+                        <!-- Sweet Cat Smile -->
+                        <path d="M68 95 Q74 102 80 95 Q86 102 92 95" stroke="#881337" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <text x="24" y="44" font-size="22" class="anim-stink">💕</text>
+                    <text x="118" y="40" font-size="24" class="anim-stink" style="animation-delay:0.4s">💖</text>
+                    <text x="116" y="132" font-size="20" class="anim-stink" style="animation-delay:0.7s">🌸</text>
+                </svg>`;
+            }
+
+            // 100%: Royal Crown + Heart Explosion
+            return `
+            <svg viewBox="0 0 160 160" class="w-full h-full">
+                <!-- Spinning Aura Ring -->
+                <circle cx="80" cy="86" r="62" fill="none" stroke="#F472B6" stroke-width="2.5" stroke-dasharray="8 6" class="anim-spin-slow"/>
+                <g class="anim-heart-beat">
+                    <!-- Crown -->
+                    <polygon points="52,40 62,22 80,34 98,22 108,40" fill="#FBBF24" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+                    <!-- Big Glowing Heart -->
+                    <path d="M80 132 C80 132 30 100 30 68 C30 50 45 40 60 40 C70 40 77 46 80 53 C83 46 90 40 100 40 C115 40 130 50 130 68 C130 100 80 132 80 132 Z" fill="#EC4899" stroke="#BE185D" stroke-width="3"/>
+                    <!-- Cute Eyes inside Heart -->
+                    <circle cx="64" cy="74" r="5" fill="#FFFFFF"/>
+                    <circle cx="96" cy="74" r="5" fill="#FFFFFF"/>
+                    <path d="M70 90 Q80 102 90 90" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                </g>
+                <text x="16" y="38" font-size="22" class="anim-bounce-joy">✨</text>
+                <text x="124" y="38" font-size="22" class="anim-bounce-joy">💖</text>
+            </svg>`;
+        }
+
+        function showResultScreen(score) {
+            document.getElementById('screen-quiz').classList.add('hidden');
+            const resultSection = document.getElementById('screen-result');
+            resultSection.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Populate official card summary
+            document.getElementById('res-player-name').textContent = playerName;
+            document.getElementById('res-duration').textContent = selectedDuration;
+            document.getElementById('res-game-score').textContent = `${miniGameScore} Poin`;
+
+            const gifContainer = document.getElementById('result-gif-container');
+            const titleEl = document.getElementById('result-tier-title');
+            const msgEl = document.getElementById('result-tier-message');
+            const quoteBox = document.getElementById('result-quote-box');
+
+            // 6 Tier Score Reactions + GIFs
+            if (score < 35) {
+                gifContainer.innerHTML = getAnimatedGifSvg('poop');
+                titleEl.textContent = `Ampas Banget Sih, ${playerName}! 💩😂`;
+                msgEl.textContent = `Hadeh ${playerName}, ngaku kenal ${selectedDuration}, tapi skor cuma segini?! Beneran cuma kenal nama doang ya, ampas banget kayak emoji ini 💩😂`;
+                quoteBox.className = 'bg-amber-50/90 rounded-3xl p-4 sm:p-5 border-2 border-amber-400 shadow-sm space-y-1.5 max-w-lg mx-auto';
+                startAmbientFx(['💩', '🪰', '😒', '💔'], 'rain');
+            } else if (score <= 49) {
+                gifContainer.innerHTML = getAnimatedGifSvg('clown');
+                titleEl.textContent = `Cuma Tau Kulit Luarnya Nih! 🤡😒`;
+                msgEl.textContent = `Lumayan sih dikit, tapi masih banyak ngawurnya! Fix cuma tau kulit luarnya Windi doang nih 😒`;
+                quoteBox.className = 'bg-slate-50/90 rounded-3xl p-4 sm:p-5 border-2 border-slate-300 shadow-sm space-y-1.5 max-w-lg mx-auto';
+                startAmbientFx(['🤡', '😒', '🙄', '❓'], 'float');
+            } else if (score <= 69) {
+                gifContainer.innerHTML = getAnimatedGifSvg('thinking');
+                titleEl.textContent = `Setengah Nebak-Nebak Berhadiah Ya? 🤔😜`;
+                msgEl.textContent = `Setengah kenal, setengah nebak-nebak berhadiah ya? Bolehlah, tapi belum lulus jadi bestie sejati Windi 😜`;
+                quoteBox.className = 'bg-yellow-50/90 rounded-3xl p-4 sm:p-5 border-2 border-yellow-300 shadow-sm space-y-1.5 max-w-lg mx-auto';
+                startAmbientFx(['🤔', '👍', '😜', '✨'], 'float');
+            } else if (score <= 89) {
+                gifContainer.innerHTML = getAnimatedGifSvg('star');
+                titleEl.textContent = `Wihh Keren Juga Kamu, ${playerName}! 🤩👏`;
+                msgEl.textContent = `Wihh keren juga kamu ${playerName}! Udah hampir hafal luar dalem tentang Windi nih, dikit lagi sempurna! ✨`;
+                quoteBox.className = 'bg-pink-50/90 rounded-3xl p-4 sm:p-5 border-2 border-pink-300 shadow-sm space-y-1.5 max-w-lg mx-auto';
+                startAmbientFx(['🤩', '👏', '✨', '🌸'], 'float');
+                triggerBurstConfetti(['✨', '👏', '💖'], 30);
+            } else if (score <= 99) {
+                gifContainer.innerHTML = getAnimatedGifSvg('blush');
+                titleEl.textContent = `Fix Orang Spesial Nih! 🥰💓`;
+                msgEl.textContent = `Gokil! Kamu perhatian banget sih sama Windi, nyaris 100% lho! Fix orang spesial nih 🥰`;
+                quoteBox.className = 'bg-rose-50/95 rounded-3xl p-4 sm:p-5 border-2 border-rose-400 shadow-sm space-y-1.5 max-w-lg mx-auto';
+                startAmbientFx(['🥰', '💓', '🌸', '💕'], 'float');
+                triggerBurstConfetti(['🥰', '💓', '🌸'], 40);
+            } else {
+                gifContainer.innerHTML = getAnimatedGifSvg('perfect');
+                titleEl.textContent = `100% SEMPURNA!! Jodoh Windi Nih? 💖👑`;
+                msgEl.textContent = `100% SEMPURNA!! Ya ampun ${playerName}, kamu beneran hafal semua tentang Windi! Jangan-jangan kamu jodoh yang selama ini ditunggu Windi ya? Sweet banget sih! 💖👑`;
+                quoteBox.className = 'bg-gradient-to-br from-pink-50 via-white to-amber-50 rounded-3xl p-4 sm:p-5 border-2 border-deeppink shadow-md space-y-1.5 max-w-lg mx-auto';
+                startAmbientFx(['💖', '👑', '✨', '🥰', '🌸'], 'celebrate');
+                triggerBurstConfetti(['💖', '👑', '✨', '🥰', '🎉'], 75);
+            }
+
+            // Smooth Count-up Animation for Percentage Score
+            const scoreEl = document.getElementById('result-score-number');
+            let current = 0;
+            const step = Math.max(1, Math.ceil(score / 35));
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= score) {
+                    current = score;
+                    clearInterval(timer);
+                }
+                scoreEl.textContent = current;
+            }, 24);
+        }
+
+        function copyResultText() {
+            const text = `📜 HASIL TES MENGENAL WINDI IMUT 💖\n• Nama: ${playerName}\n• Lama Kenal: ${selectedDuration}\n• Skor Mini Game: ${miniGameScore} Poin\n• Tingkat Mengenal Windi: ${finalQuizScore}% ✨\n(Sudah di-SS siap kirim ke Windi Imut!)`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('💌', 'Teks hasil tersalin! Jangan lupa kirim SS-nya ke Windi ya~');
+            } catch (err) {
+                showToast('📸', 'Langsung Screenshot (SS) layar ini dan kirim ke Windi ya!');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function showToast(icon, msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3200);
+        }
+
+        function restartAll() {
+            selectedDuration = "";
+            playerName = "";
+            miniGameScore = 0;
+            selectedPacar = "";
+            finalQuizScore = 0;
+            currentFxMode = "none";
+            fxParticles = [];
+
+            document.getElementById('player-name-input').value = "";
+            document.getElementById('windi-quiz-form').reset();
+            document.querySelectorAll('.duration-pill').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.yn-btn').forEach(b => b.classList.remove('selected'));
+            document.getElementById('btn-start').disabled = true;
+            document.getElementById('start-hint').textContent = '*Pilih lama kenal dan isi nama kamu dulu di atas ya 💕';
+            document.getElementById('game-start-overlay').classList.remove('hidden');
+            document.getElementById('game-over-overlay').classList.add('hidden');
+            updateQuizProgress();
+
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-intro').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================
+        // BACKGROUND & FOREGROUND PARTICLE FX CANVASES
+        // =========================================================
+        function initCanvases() {
+            const bgCanvas = document.getElementById('bg-particles-canvas');
+            const bgCtx = bgCanvas.getContext('2d');
+            let w = bgCanvas.width = window.innerWidth;
+            let h = bgCanvas.height = window.innerHeight;
+
+            const fxCanvas = document.getElementById('fx-canvas');
+            const fxCtx = fxCanvas.getContext('2d');
+            fxCanvas.width = w;
+            fxCanvas.height = h;
+
+            window.addEventListener('resize', () => {
+                w = bgCanvas.width = fxCanvas.width = window.innerWidth;
+                h = bgCanvas.height = fxCanvas.height = window.innerHeight;
+                if (!document.getElementById('screen-game').classList.contains('hidden')) {
+                    resizeGameCanvas();
+                }
+            });
+
+            const bgItems = Array.from({ length: 24 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                size: Math.random() * 12 + 10,
+                speedY: Math.random() * 0.45 + 0.2,
+                drift: (Math.random() - 0.5) * 0.4,
+                opacity: Math.random() * 0.35 + 0.15,
+                char: ['💗', '✨', '🌸', '💕'][Math.floor(Math.random() * 4)]
+            }));
+
+            function renderLoop() {
+                bgCtx.clearRect(0, 0, w, h);
+                bgItems.forEach(item => {
+                    item.y -= item.speedY;
+                    item.x += item.drift;
+                    if (item.y < -30) {
+                        item.y = h + 30;
+                        item.x = Math.random() * w;
+                    }
+                    bgCtx.save();
+                    bgCtx.globalAlpha = item.opacity;
+                    bgCtx.font = `${item.size}px sans-serif`;
+                    bgCtx.fillText(item.char, item.x, item.y);
+                    bgCtx.restore();
+                });
+
+                fxCtx.clearRect(0, 0, w, h);
+                for (let i = fxParticles.length - 1; i >= 0; i--) {
+                    const p = fxParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.gravity) p.vy += p.gravity;
+                    p.rotation += p.vRot;
+                    p.life -= p.decay;
+
+                    if (p.life <= 0 || p.y > h + 50) {
+                        if (p.loop && currentFxMode !== 'none') {
+                            p.y = -20;
+                            p.x = Math.random() * w;
+                            p.life = 1;
+                        } else {
+                            fxParticles.splice(i, 1);
+                            continue;
+                        }
+                    }
+
+                    fxCtx.save();
+                    fxCtx.translate(p.x, p.y);
+                    fxCtx.rotate(p.rotation);
+                    fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+                    fxCtx.font = `${p.size}px sans-serif`;
+                    fxCtx.textAlign = 'center';
+                    fxCtx.textBaseline = 'middle';
+                    fxCtx.fillText(p.char, 0, 0);
+                    fxCtx.restore();
+                }
+
+                requestAnimationFrame(renderLoop);
+            }
+
+            renderLoop();
+        }
+
+        function triggerBurstConfetti(emojis, count) {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 7 + 3;
+                fxParticles.push({
+                    x: w / 2,
+                    y: h / 2,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3,
+                    gravity: 0.18,
+                    size: Math.random() * 16 + 16,
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.1,
+                    life: 1,
+                    decay: 0.015,
+                    loop: false,
+                    char: emojis[Math.floor(Math.random() * emojis.length)]
+                });
+            }
+        }
+
+        function startAmbientFx(emojis, mode) {
+            currentFxMode = mode;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            const count = mode === 'celebrate' ? 34 : 22;
+
+            for (let i = 0; i < count; i++) {
+                fxParticles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h - h,
+                    vx: (Math.random() - 0.5) * 1.2,
+                    vy: mode === 'rain' ? Math.random() * 2.5 + 1.8 : Math.random() * 1.5 + 0.8,
+                    gravity: 0,
+                    size: Math.random() * 14 + 16,
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.04,
+                    life: 0.85,
+                    decay: 0.002,
+                    loop: true,
+                    char: emojis[Math.floor(Math.random() * emojis.length)]
+                });
+            }
+        }
+
+        window.onload = function() {
+            lucide.createIcons();
+            initCanvases();
+            setupGameControls();
+        };
+    </script>
+</body>
+</html>
